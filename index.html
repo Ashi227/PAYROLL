@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAYROLL SYSTEM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: #dce3eb;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 60px;
+      color: #1976d2;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 60px;
+      color: #1565c0;
+    }
+    .container {
+      width: 700px;
+      margin: 40px auto;
+      padding: 25px 40px;
+      background-color: #e3f2fd;
+      border: 1px solid #bcdffb;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 25px;
+      margin-bottom: 15px;
+    }
+
+    .input-row h2 {
+      width: 200px;
+      font-size: 16px;
+      margin: 0;
+      gap: 30px;
+    }
+
+    .input-row input {
+      
+      width: 50%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      transition: all 0.3s ease;
+    }
+
+    .input-row input:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    }
+
+    input {
+    transition: all 0.2s ease;
+    }
+
+      input:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 4px rgba(52, 152, 219, 0.5);
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .submit-btn {
+      padding: 12px 30px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .submit-btn:hover {
+      background-color: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>GRC PAYROLL PROGRAM</h1>
+
+  <div class="container">
+    <div class="input-row">
+      <h2>ID NUMBER</h2>
+      <input  id="idnum" type="text" placeholder="ID Number">
+    </div>
+
+    <div class="input-row">
+      <h2>LAST NAME</h2>
+      <input  id="lname" type="text" placeholder="Last Name">
+    </div>
+
+    <div class="input-row">
+      <h2>FIRST NAME</h2>
+      <input  id="fname" type="text" placeholder="First Name">
+    </div>
+
+    <div class="input-row">
+      <h2>MIDDLE NAME</h2>
+      <input id="mname" type="text" placeholder="Middle Name">
+    </div>
+
+    <div class="input-row">
+      <h2>POSITION</h2>
+      <input id="position" type="text" placeholder="Position">
+    </div>
+
+    <div class="input-row">
+      <h2>RATE</h2>
+      <input id="rate" type="text" placeholder="Rate">
+    </div>
+
+    <div class="input-row">
+      <h2>WORK DAYS</h2>
+      <input id="days" type="text" placeholder="Work Days">
+    </div>
+
+    <div class="submit-row">
+      <button onclick="submitData()" type="button" class="submit-btn">SUBMIT</button>
+    </div>
+  </div>
+
+  <script>
+    function submitData() {
+    
+      const payrollData = {
+        idnum: document.getElementById("idnum").value,
+        lname: document.getElementById("lname").value,
+        fname: document.getElementById("fname").value,
+        mname: document.getElementById("mname").value,
+        position: document.getElementById("position").value,
+        rate: parseFloat(document.getElementById("rate").value),
+        days: parseFloat(document.getElementById("days").value)
+      };
+
+    
+      localStorage.setItem("payrollData", JSON.stringify(payrollData));
+
+      
+      window.location.href = "display.html";
+    }
+  </script>
+
+
+</body>
+</html>

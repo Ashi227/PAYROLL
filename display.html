@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payroll Result</title>
+  <style>
+    body {
+      background: #dce6ef;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 60px;
+      color: #1976d2;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .container {
+      background-color: #e3f2fd;
+      border: 1px solid #bcdffb;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 500px;
+      margin: 50px auto;
+      padding: 30px;
+      
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    td {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+    }
+    th {
+      text-align: left;
+      color: #0078d7;
+    }
+    button {
+      padding: 6px 16px;           /* reduced padding */
+      font-size: 14px;             /* smaller text */
+      font-weight: 500;            /* slightly lighter */
+      border-radius: 6px;          /* smaller corners */
+      background-color: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background-color: #2980b9;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .spacer-row td {
+      height: 20px;
+      border: none !important;
+      padding: 0;
+}
+  </style>
+</head>
+<body>
+
+  <h1>PAYROLL SUMMARY</h1>
+  <div class="container">
+    <table>
+      <tr><th>ID Number:</th><td id="idnum"></td></tr>
+      <tr><th>Employee Name:</th><td id="fullname"></td></tr>
+      <tr><th>Position:</th><td id="position"></td></tr>
+      <tr><th>Rate:</th><td id="rate"></td></tr>
+      <tr><th>Days Worked:</th><td id="days"></td></tr>
+      <tr><th>Gross Pay:</th><td id="gross"></td></tr>
+      <tr class="spacer-row"><td colspan="2"></td></tr>
+      <tr><th style="color: red;">Deductions</th></tr>
+      <tr><th style="color: black;">SSS (5%):</th><td id="sss"></td></tr>
+      <tr><th style="color: black;">Pag-ibig (3%):</th><td id="pagibig"></td></tr>
+      <tr><th style="color: black;">PhilHealth (2%):</th><td id="philhealth"></td></tr>
+      <tr><th style="color: black;">Tax (5%):</th><td id="tax"></td></tr>
+      <tr><th style="color: red;">Total Deduction:</th><td style="color: red;" id="totaldeduct"></td></tr>
+      <tr class="spacer-row"><td colspan="2"></td></tr>
+      <tr><th style="color: green;">Net Pay:</th><td style="color: green;" id="netpay"></td></tr>
+
+    </table>
+    <button onclick="back()">BACK</button>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("payrollData"));
+
+    const gross = data.rate * data.days;
+    const sss = gross * 0.05;
+    const pagibig = gross * 0.03;
+    const philhealth = gross * 0.02;
+    const tax = gross * 0.05;
+    const totalDeduct = sss + pagibig + philhealth + tax;
+    const netPay = gross - totalDeduct;
+
+    document.getElementById("idnum").textContent = data.idnum;
+    document.getElementById("fullname").textContent = `${data.lname}, ${data.fname} ${data.mname}`;
+    document.getElementById("position").textContent = data.position;
+    document.getElementById("rate").textContent = data.rate.toFixed(2);
+    document.getElementById("days").textContent = data.days;
+    document.getElementById("gross").textContent = gross.toFixed(2);
+    document.getElementById("sss").textContent = sss.toFixed(2);
+    document.getElementById("pagibig").textContent = pagibig.toFixed(2);
+    document.getElementById("philhealth").textContent = philhealth.toFixed(2);
+    document.getElementById("tax").textContent = tax.toFixed(2);
+    document.getElementById("totaldeduct").textContent = totalDeduct.toFixed(2);
+    document.getElementById("netpay").textContent = netPay.toFixed(2);
+
+    function back() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
